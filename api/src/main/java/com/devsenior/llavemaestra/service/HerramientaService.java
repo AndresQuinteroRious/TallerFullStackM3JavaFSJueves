@@ -1,39 +1,19 @@
 package com.devsenior.llavemaestra.service;
 
+import com.devsenior.llavemaestra.dto.HerramientaRequest;
 import com.devsenior.llavemaestra.dto.HerramientaResponse;
-import com.devsenior.llavemaestra.exception.RecursoNoEncontradoException;
-import com.devsenior.llavemaestra.model.Herramienta;
-import com.devsenior.llavemaestra.repository.HerramientaRepository;
-import org.springframework.stereotype.Service;
 
 import java.util.List;
 
-@Service
-public class HerramientaService {
+public interface HerramientaService {
 
-    private final HerramientaRepository herramientaRepository;
+    List<HerramientaResponse> listar(boolean incluirInactivas);
 
-    public HerramientaService(HerramientaRepository herramientaRepository) {
-        this.herramientaRepository = herramientaRepository;
-    }
+    HerramientaResponse obtenerPorId(Long id);
 
-    public List<HerramientaResponse> listar(boolean incluirInactivas) {
-        List<Herramienta> lista = incluirInactivas
-                ? herramientaRepository.findAllByOrderByIdAsc()
-                : herramientaRepository.findByActivaTrueOrderByIdAsc();
-        return lista.stream().map(HerramientaResponse::from).toList();
-    }
+    HerramientaResponse cambiarEstado(Long id, boolean activa);
 
-    public HerramientaResponse obtenerPorId(Long id) {
-        Herramienta herramienta = herramientaRepository.findById(id)
-                .orElseThrow(() -> new RecursoNoEncontradoException("Herramienta no encontrada"));
-        return HerramientaResponse.from(herramienta);
-    }
+    HerramientaResponse crear(HerramientaRequest request);
 
-    public HerramientaResponse cambiarEstado(Long id, boolean activa) {
-        Herramienta herramienta = herramientaRepository.findById(id)
-                .orElseThrow(() -> new RecursoNoEncontradoException("Herramienta no encontrada"));
-        herramienta.setActiva(activa);
-        return HerramientaResponse.from(herramientaRepository.save(herramienta));
-    }
+    HerramientaResponse actualizar(Long id, HerramientaRequest request);
 }
