@@ -16,6 +16,12 @@ public interface AlquilerRepository extends JpaRepository<Alquiler, Long> {
     @EntityGraph(attributePaths = {"herramienta", "cliente"})
     List<Alquiler> findByClienteEmailOrderByIdDesc(String email);
 
+    @EntityGraph(attributePaths = {"herramienta", "cliente"})
+    List<Alquiler> findAllByOrderByCreadoEnDescIdDesc();
+
+    @EntityGraph(attributePaths = {"herramienta", "cliente"})
+    List<Alquiler> findByEstadoOrderByCreadoEnDescIdDesc(EstadoAlquiler estado);
+
     long countByClienteIdAndEstadoIn(Long clienteId, Collection<EstadoAlquiler> estados);
 
     @Query("""
