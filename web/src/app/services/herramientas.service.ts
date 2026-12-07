@@ -1,5 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject, signal } from '@angular/core';
+import { Observable } from 'rxjs';
 import { API_URL } from '../core/api';
 import { mensajeDeError } from '../core/errores';
 
@@ -60,5 +61,9 @@ export class HerramientasService {
           this._error.set(mensajeDeError(err));
         },
       });
+  }
+
+  obtener(id: number): Observable<Herramienta> {
+    return this.http.get<Herramienta>(`${API_URL}/herramientas/${id}`);
   }
 }

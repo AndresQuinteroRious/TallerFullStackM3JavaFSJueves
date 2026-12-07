@@ -14,6 +14,15 @@
           Herramientas
         </a>
         <a
+          *appSiPuede="'ALQUILERES_VER_PROPIOS'"
+          class="enlace"
+          routerLink="/mis-alquileres"
+          routerLinkActive="activo"
+          data-testid="menu-mis-alquileres"
+        >
+          Mis Alquileres
+        </a>
+        <a
           *appSiPuede="'CLIENTES_GESTIONAR'"
           class="enlace"
           routerLink="/clientes"

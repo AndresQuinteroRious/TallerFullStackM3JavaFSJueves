@@ -14,6 +14,16 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/herramientas/herramientas').then((m) => m.Herramientas),
   },
   {
+    path: 'herramientas/:id/alquilar',
+    canActivate: [authGuard, permisoGuard('ALQUILERES_CREAR')],
+    loadComponent: () => import('./pages/alquilar/alquilar').then((m) => m.Alquilar),
+  },
+  {
+    path: 'mis-alquileres',
+    canActivate: [authGuard, permisoGuard('ALQUILERES_VER_PROPIOS')],
+    loadComponent: () => import('./pages/mis-alquileres/mis-alquileres').then((m) => m.MisAlquileres),
+  },
+  {
     path: 'clientes',
     canActivate: [authGuard, permisoGuard('CLIENTES_GESTIONAR')],
     loadComponent: () => import('./pages/clientes/clientes').then((m) => m.Clientes),

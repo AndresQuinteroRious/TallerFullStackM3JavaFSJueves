@@ -62,6 +62,16 @@
             </div>
 
             <div class="herramienta-acciones">
+              @if (h.activa) {
+                <a
+                  *appSiPuede="'ALQUILERES_CREAR'"
+                  class="btn btn-sm btn-principal"
+                  routerLink="/herramientas/{{ h.id }}/alquilar"
+                  data-testid="boton-alquilar"
+                >
+                  Alquilar
+                </a>
+              }
               <button
                 *appSiPuede="'HERRAMIENTAS_GESTIONAR'"
                 type="button"
