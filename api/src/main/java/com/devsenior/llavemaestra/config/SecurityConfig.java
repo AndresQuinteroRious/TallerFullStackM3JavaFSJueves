@@ -24,7 +24,8 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
-import com.fasterxml.jackson.databind.json.JsonMapper;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import org.springframework.context.annotation.Lazy;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -37,11 +38,11 @@ import java.util.List;
 public class SecurityConfig {
 
     private final JwtFilter jwtFilter;
-    private final JsonMapper jsonMapper;
+    private final ObjectMapper objectMapper;
 
-    public SecurityConfig(JwtFilter jwtFilter, JsonMapper jsonMapper) {
+    public SecurityConfig(JwtFilter jwtFilter, @Lazy ObjectMapper objectMapper) {
         this.jwtFilter = jwtFilter;
-        this.jsonMapper = jsonMapper;
+        this.objectMapper = objectMapper;
     }
 
     @Bean
@@ -95,11 +96,16 @@ public class SecurityConfig {
         return source;
     }
 
+    @Bean
+    public ObjectMapper objectMapper() {
+        return new ObjectMapper();
+    }
+
     private void escribirError(HttpServletResponse response, HttpStatus estado, String mensaje) throws IOException {
         response.setStatus(estado.value());
         response.setCharacterEncoding(StandardCharsets.UTF_8.name());
         response.setContentType(MediaType.APPLICATION_JSON_VALUE);
         ErrorResponse body = new ErrorResponse(estado.value(), mensaje, LocalDateTime.now());
-        response.getWriter().write(jsonMapper.writeValueAsString(body));
+        response.getWriter().write(objectMapper.writeValueAsString(body));
     }
 }
