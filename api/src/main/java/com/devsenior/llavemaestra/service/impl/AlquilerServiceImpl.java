@@ -115,6 +115,23 @@ public class AlquilerServiceImpl implements AlquilerService {
 
     @Override
     @Transactional(readOnly = true)
+    public List<AlquilerResponse> listarTodos() {
+        return alquilerRepository.findAllByOrderByCreadoEnDescIdDesc().stream()
+                .map(AlquilerResponse::from)
+                .toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<AlquilerResponse> listarPorEstado(String estado) {
+        EstadoAlquiler estadoEnum = EstadoAlquiler.valueOf(estado);
+        return alquilerRepository.findByEstadoOrderByCreadoEnDescIdDesc(estadoEnum).stream()
+                .map(AlquilerResponse::from)
+                .toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
     public List<AlquilerResponse> listarTodos(EstadoAlquiler estado) {
         List<Alquiler> lista = estado == null
                 ? alquilerRepository.findAllByOrderByCreadoEnDescIdDesc()

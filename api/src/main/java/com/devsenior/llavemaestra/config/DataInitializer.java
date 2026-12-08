@@ -1,15 +1,19 @@
 package com.devsenior.llavemaestra.config;
 
+import com.devsenior.llavemaestra.model.Alquiler;
 import com.devsenior.llavemaestra.model.CategoriaHerramienta;
+import com.devsenior.llavemaestra.model.EstadoAlquiler;
 import com.devsenior.llavemaestra.model.Herramienta;
 import com.devsenior.llavemaestra.model.Rol;
 import com.devsenior.llavemaestra.model.Usuario;
+import com.devsenior.llavemaestra.repository.AlquilerRepository;
 import com.devsenior.llavemaestra.repository.HerramientaRepository;
 import com.devsenior.llavemaestra.repository.UsuarioRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Component
@@ -17,15 +21,18 @@ public class DataInitializer implements CommandLineRunner {
 
     private final UsuarioRepository usuarioRepository;
     private final HerramientaRepository herramientaRepository;
+    private final AlquilerRepository alquilerRepository;
     private final PasswordEncoder passwordEncoder;
 
     public DataInitializer(
             UsuarioRepository usuarioRepository,
             HerramientaRepository herramientaRepository,
+            AlquilerRepository alquilerRepository,
             PasswordEncoder passwordEncoder
     ) {
         this.usuarioRepository = usuarioRepository;
         this.herramientaRepository = herramientaRepository;
+        this.alquilerRepository = alquilerRepository;
         this.passwordEncoder = passwordEncoder;
     }
 
@@ -104,6 +111,32 @@ public class DataInitializer implements CommandLineRunner {
                             false
                     )
             ));
+        }
+
+        if (alquilerRepository.count() == 0) {
+            LocalDate hoy = LocalDate.now();
+            LocalDate hace10Dias = hoy.minusDays(10);
+            LocalDate hace3Dias = hoy.minusDays(3);
+
+            Herramienta pulidora = herramientaRepository.findByNombre("Pulidora angular")
+                    .orElseThrow(() -> new RuntimeException("Pulidora angular no encontrada"));
+            Usuario jorge = usuarioRepository.findByEmail("jorge@correo.com")
+                    .orElseThrow(() -> new RuntimeException("Jorge Pinzón no encontrado"));
+
+            int dias = (int) (hace3Dias.until(hace10Dias).getDays() + 1);
+            int valorTotal = dias * pulidora.getPrecioDia();
+
+            Alquiler alquilerVencido = new Alquiler(
+                    pulidora,
+                    jorge,
+                    hace10Dias,
+                    hace3Dias,
+                    dias,
+                    valorTotal,
+                    pulidora.getDeposito(),
+                    EstadoAlquiler.ENTREGADO
+            );
+            alquilerRepository.save(alquilerVencido);
         }
     }
 }

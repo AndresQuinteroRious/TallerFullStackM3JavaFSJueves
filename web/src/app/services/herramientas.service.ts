@@ -18,6 +18,16 @@ export interface Herramienta {
   activa: boolean;
 }
 
+export interface HerramientaRequest {
+  nombre: string;
+  categoria: CategoriaHerramienta;
+  descripcion: string | null;
+  precioDia: number;
+  deposito: number;
+  unidades: number;
+  imagenUrl: string | null;
+}
+
 @Injectable({ providedIn: 'root' })
 export class HerramientasService {
   private readonly http = inject(HttpClient);
@@ -65,5 +75,13 @@ export class HerramientasService {
 
   obtener(id: number): Observable<Herramienta> {
     return this.http.get<Herramienta>(`${API_URL}/herramientas/${id}`);
+  }
+
+  crear(datos: HerramientaRequest): Observable<Herramienta> {
+    return this.http.post<Herramienta>(`${API_URL}/herramientas`, datos);
+  }
+
+  actualizar(id: number, datos: HerramientaRequest): Observable<Herramienta> {
+    return this.http.put<Herramienta>(`${API_URL}/herramientas/${id}`, datos);
   }
 }

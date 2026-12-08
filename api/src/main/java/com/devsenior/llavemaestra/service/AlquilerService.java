@@ -13,7 +13,9 @@ public interface AlquilerService {
 
     List<AlquilerResponse> listarMios(String emailCliente);
 
-    List<AlquilerResponse> listarTodos(EstadoAlquiler estado);
+    List<AlquilerResponse> listarTodos();
+
+    List<AlquilerResponse> listarPorEstado(String estado);
 
     AlquilerResponse cancelar(Long id, Authentication authentication);
 

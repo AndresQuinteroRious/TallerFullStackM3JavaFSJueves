@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -51,5 +52,28 @@ public class AlquilerController {
             Authentication authentication
     ) {
         return ResponseEntity.ok(alquilerService.cancelar(id, authentication));
+    }
+
+    @GetMapping
+    @PreAuthorize("hasAuthority('ALQUILERES_VER_TODOS')")
+    public ResponseEntity<List<AlquilerResponse>> listarTodos(
+            @RequestParam(required = false) String estado
+    ) {
+        if (estado == null || estado.isEmpty()) {
+            return ResponseEntity.ok(alquilerService.listarTodos());
+        }
+        return ResponseEntity.ok(alquilerService.listarPorEstado(estado));
+    }
+
+    @PatchMapping("/{id}/entregar")
+    @PreAuthorize("hasAuthority('ALQUILERES_GESTIONAR')")
+    public ResponseEntity<AlquilerResponse> entregar(@PathVariable Long id) {
+        return ResponseEntity.ok(alquilerService.entregar(id));
+    }
+
+    @PatchMapping("/{id}/devolver")
+    @PreAuthorize("hasAuthority('ALQUILERES_GESTIONAR')")
+    public ResponseEntity<AlquilerResponse> devolver(@PathVariable Long id) {
+        return ResponseEntity.ok(alquilerService.devolver(id));
     }
 }

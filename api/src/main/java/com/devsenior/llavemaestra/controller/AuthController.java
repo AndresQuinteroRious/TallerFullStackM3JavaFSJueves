@@ -1,9 +1,11 @@
 package com.devsenior.llavemaestra.controller;
 
 import com.devsenior.llavemaestra.dto.LoginRequest;
+import com.devsenior.llavemaestra.dto.RegistroRequest;
 import com.devsenior.llavemaestra.dto.TokenResponse;
 import com.devsenior.llavemaestra.service.AuthService;
 import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -23,5 +25,10 @@ public class AuthController {
     @PostMapping("/login")
     public ResponseEntity<TokenResponse> login(@Valid @RequestBody LoginRequest request) {
         return ResponseEntity.ok(authService.login(request));
+    }
+
+    @PostMapping("/registro")
+    public ResponseEntity<TokenResponse> registro(@Valid @RequestBody RegistroRequest request) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(authService.registrar(request));
     }
 }

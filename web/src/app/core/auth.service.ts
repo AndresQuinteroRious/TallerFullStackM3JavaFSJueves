@@ -80,6 +80,24 @@ export class AuthService {
     });
   }
 
+  registrarse(datos: { nombre: string; email: string; password: string }): void {
+    this._cargando.set(true);
+    this._error.set(null);
+
+    this.http.post<{ token: string }>(`${API_URL}/auth/registro`, datos).subscribe({
+      next: ({ token }) => {
+        localStorage.setItem(CLAVE_TOKEN, token);
+        this._token.set(token);
+        this._cargando.set(false);
+        void this.router.navigateByUrl('/herramientas');
+      },
+      error: (err) => {
+        this._error.set(mensajeDeError(err));
+        this._cargando.set(false);
+      },
+    });
+  }
+
   cerrarSesion(): void {
     localStorage.removeItem(CLAVE_TOKEN);
     this._token.set(null);

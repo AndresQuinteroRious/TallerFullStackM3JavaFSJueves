@@ -60,6 +60,23 @@ export class AlquileresService {
     });
   }
 
+  cargarTodos(estado?: string): void {
+    this._cargando.set(true);
+    this._error.set(null);
+
+    const url = estado ? `${API_URL}/alquileres?estado=${estado}` : `${API_URL}/alquileres`;
+    this.http.get<Alquiler[]>(url).subscribe({
+      next: (lista) => {
+        this._alquileres.set(lista);
+        this._cargando.set(false);
+      },
+      error: (err) => {
+        this._error.set(mensajeDeError(err));
+        this._cargando.set(false);
+      },
+    });
+  }
+
   cancelar(alquiler: Alquiler): void {
     this._error.set(null);
 
@@ -67,6 +84,36 @@ export class AlquileresService {
       next: (cancelado) => {
         this._alquileres.update((lista) =>
           lista.map((item) => (item.id === cancelado.id ? cancelado : item)),
+        );
+      },
+      error: (err) => {
+        this._error.set(mensajeDeError(err));
+      },
+    });
+  }
+
+  entregar(alquiler: Alquiler): void {
+    this._error.set(null);
+
+    this.http.patch<Alquiler>(`${API_URL}/alquileres/${alquiler.id}/entregar`, {}).subscribe({
+      next: (entregado) => {
+        this._alquileres.update((lista) =>
+          lista.map((item) => (item.id === entregado.id ? entregado : item)),
+        );
+      },
+      error: (err) => {
+        this._error.set(mensajeDeError(err));
+      },
+    });
+  }
+
+  devolver(alquiler: Alquiler): void {
+    this._error.set(null);
+
+    this.http.patch<Alquiler>(`${API_URL}/alquileres/${alquiler.id}/devolver`, {}).subscribe({
+      next: (devuelto) => {
+        this._alquileres.update((lista) =>
+          lista.map((item) => (item.id === devuelto.id ? devuelto : item)),
         );
       },
       error: (err) => {

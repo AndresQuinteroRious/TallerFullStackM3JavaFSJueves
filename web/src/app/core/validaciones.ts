@@ -56,6 +56,33 @@ export function validarAlquiler(datos: { fechaInicio: string; fechaFin: string }
   return errores;
 }
 
+export function validarCuenta(
+  datos: { nombre: string; email: string; password: string },
+  confirmacion: string
+): string[] {
+  const errores: string[] = [];
+
+  if (!datos.nombre || datos.nombre.trim().isEmpty) {
+    errores.push('El nombre es obligatorio');
+  }
+
+  if (!datos.email || datos.email.trim().isEmpty) {
+    errores.push('El email es obligatorio');
+  } else if (!datos.email.includes('@') || !datos.email.includes('.')) {
+    errores.push('El email no tiene un formato válido');
+  }
+
+  if (!datos.password || datos.password.length < 8) {
+    errores.push('La contraseña debe tener al menos 8 caracteres');
+  }
+
+  if (datos.password !== confirmacion) {
+    errores.push('La confirmación de la contraseña no coincide');
+  }
+
+  return errores;
+}
+
 function parsearFecha(fecha: string): number | null {
   const partes = fecha.split('-');
   if (partes.length !== 3) {
